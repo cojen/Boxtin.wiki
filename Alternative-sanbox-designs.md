@@ -10,7 +10,7 @@ One particular sensitive operation which should always be denied is accessing ar
 
 - `java.lang.Module` - Class loaders can be obtained from the `getClassLoader` method. Denying access to the entire class might be acceptable, considering that direct interaction with `Module` instances is uncommon.
 - `java.lang.Thread` - Class loaders can be obtained from the `getContextClassLoader` method. Denying access to the entire class might be useful regardless, but this would also deny access to safe methods like `sleep`, `yield`, `interrupted`, and `getUncaughtExceptionHandler`.
-- `java.lang.Class` - Class loaders can be obtained from the `getClassLoader` method. Denying access to the `Class` class is extremely aggressive, and it might even be impossible.
+- `java.lang.Class` - Class loaders can be obtained from the `getClassLoader` method. Denying access to the `Class` class is extremely aggressive, and by doing so, the many features which depend on `Class` instances will be effectively denied too.
 
 The JDK is designed such that sensitive operations are mixed into classes which provide safe and sometimes necessary operations. Had the JDK been designed differently, then a class loader based sandbox might work. It wouldn't likely work for external libraries, because they
 are unlikely to have separated sensitive operations. Even with a better designed JDK, a class loader based sandbox wouldn't be very good at supporting anything other than the JDK. This is a similar problem that the original security manager had, because it placed the burden of designing for security in the hands of the external library rather than the application consuming it.
