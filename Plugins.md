@@ -1,4 +1,4 @@
-In the context of Boxtin, a plugin is a software component which runs in a host environment, constrained by a customizable sandbox. Here are some examples:
+In the context of Boxtin, a plugin is a software component which runs in a host environment, constrained by a customizable [sandbox](https://en.wikipedia.org/wiki/Sandbox_(computer_security)). Here are some examples:
 
 ### Applets
 
