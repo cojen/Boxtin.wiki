@@ -14,7 +14,7 @@ Although preferred, it's not strictly necessary that libraries be associated wit
 
 ### Build systems
 
-A build system primarily runs trusted code for compiling a project and creating build artifacts. The build system may also support plugins for supporting build customization, but unit tests should also be considered to be plugins. The unit tests should be loaded with a separate `ClassLoader`, which will in turn have a unique unnamed module. By default, the controller selects the safest set of rules to safely run untrusted unit tests. If the tests fail as a result of this, the user can configure the local project settings to permit additional operations as needed. This would be a feature of the build system and not Boxtin itself.
+A build system primarily runs trusted code for compiling a project and creating build artifacts. The build system may also support plugins for supporting build customization, but unit tests should also be considered to be plugins. The unit tests should be loaded with a separate `ClassLoader`, which will in turn have a unique unnamed module. By default, the controller selects the safest set of rules to run untrusted unit tests. If the tests fail as a result of this, the user can configure the local project settings to permit additional operations as needed. This would be a feature of the build system and not Boxtin itself.
 
 ### Microservices
 
