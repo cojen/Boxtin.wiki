@@ -28,7 +28,44 @@ A main class passed to the Java launcher could be considered to be a plugin. Whe
 
 Although outside the scope of the core Boxtin project, it's possible to design a general-purpose Java launcher (possibly run from a GUI) which allows for rules to be configured on an application basis. It would fulfill a similar role to [Java Web Start](https://en.wikipedia.org/wiki/Java_Web_Start), except it could be much more flexible.
 
-## Designing a plugin architecture
+## Designing a plugin framework
 
-TBD
+Boxtin doesn't implement a plugin framework, but here are some guidelines for designing a framework with uses Boxtin for security.
+
+### Prerequisites
+
+To prevent the security system from being bypassed, a few Java command-line options should be specified for extra safety.
+
+```
+  java --class-path= -XX:+DisableAttachMechanism --illegal-native-access=deny --finalization=disabled 
+```
+
+Classes loaded from the class path aren't associated with named modules, and so they cannot have any associated target rules defined. Modules which have potentially restricted operations must be loaded from the module path. To ensure that no modules are loaded incorrectly, specify an empty class path as shown above.
+
+The Java Attach API supports dynamic loading of agents, which creates a potential security risk because classes can be redefined to remove the Boxtin security checks. Although access to the [`jdk.attach`](https://docs.oracle.com/en/java/javase/24/docs/api/jdk.attach/module-summary.html) module should be denied by Boxtin, explicitly denying it with `-XX:+DisableAttachMechanism` is still recommended. See also [JEP 451](https://openjdk.org/jeps/451).
+
+Boxtin rules should prevent loading native code or calling restricted [FFM](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/foreign/package-summary.html) methods, but the `--illegal-native-access=deny` option ensures that access is denied by default. Access might be disabled by default in a future version of Java. See also [JEP 472](https://openjdk.org/jeps/472).
+
+Finalization deprecated for removal, but it's still enabled by default. The `--finalization=disabled` should be specified to prevent security vulnerabilities caused by subclassing. See the "Security vulnerabilities" section of [JEP 421](https://openjdk.org/jeps/421).
+
+A future version of Java should support [integrity by default](https://openjdk.org/jeps/8305968), at which point the recommended options (other than class path) won't need to be explicitly specified.
+
+### Isolation
+
+Plugins must be loaded from a `ClassLoader` which is distinct from all others. This is necessary for identifying which classes require Boxtin rules to be applied. Each `ClassLoader` has it's own associated unnamed module, and rules are selected by module. Ideally, each plugin should have it's own `ClassLoader` which isn't shared by the other plugins. This extra degree of isolation makes it possible for each plugin to have distinct rules, and it helps with monitoring.
+
+Although the host environment [controller](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/Controller.html) can be loaded on the command line, doing so offers less control over how plugins are registered. Instead, Boxtin should be loaded with just `-javaagent:Boxtin.jar`, and the host environment should [activate](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/SecurityAgent.html#activate(org.cojen.boxtin.Controller)) it shortly after it launches. With a direct reference to the `Controller`, the host environment can map the unnamed modules used by each plugin to its associated rules.
+
+### Base rules
+
+### Restarting
+
+### Capabilities
+
+### Monitoring
+
+JFR
+
+
+
 
