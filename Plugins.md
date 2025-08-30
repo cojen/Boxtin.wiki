@@ -72,6 +72,10 @@ In general, it might not be possible to support dynamic rules in all cases. If a
 
 ### Capabilities
 
+One approach for a plugin framework is to have an extremely limited set of operations be allowed by default. Additional capabilities can only be granted by a context object which is provided to the plugin. With such a design the host environment has more control, and so it can be less susceptible to security vulnerabilities.
+
+With a capabilities based design, access is fully denied to classes like `FileInputStream` and `Socket`. If a plugin wishes to open a file or socket, it must ask the context, and if allowed, it returns appropriate object for performing the operation. For `FileInputStream`, the plugin might receive what looks to be a regular `InputStream`. For supporting sockets, a special interface might be used instead of `Socket`, named something like `PluginSocket` or `NetworkConnection`.
+
 ### Monitoring
 
 JFR
