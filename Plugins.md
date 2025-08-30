@@ -62,7 +62,13 @@ For simplicity, the plugin rules should start with a common set of base rules, a
 
 Additional modules, like `java.desktop` aren't allowed, and so plugins won't be able to create or interact with Swing applications. Future versions of Boxtin might support predefined appliers for allowing access to additional modules, but in the meantime, they must be defined explicitly for the host environment. Care must be taken when deciding which features should be allowed. The `java.beans` package is especially dangerous, because it provides reflection features and arbitrary statement execution.
 
-### Restarting
+### Dynamic rules
+
+Boxtin performs class transformations, and it doesn't support a convenient way of changing rules dynamically. If a plugin starts with an initially restricted set of rules, granting more access later generally requires that the plugin be reloaded. This might require restarting the host environment if it doesn't support reloading plugins directly.
+
+Some degree of dynamic rule support is possible by making use of [checked](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/DenyAction.html#check(java.lang.invoke.MethodHandleInfo)) actions, but this requires more complex configuration, and so it should be used sparingly.
+
+In general, it might not be possible to support dynamic rules in all cases. If a plugin starts with a restricted set of rules, it might initialize itself to a permanently broken state as a result of a deny action. Forcing the plugin to become "unstuck" might require that it be reloaded anyhow.
 
 ### Capabilities
 
