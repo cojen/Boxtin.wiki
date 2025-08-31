@@ -32,7 +32,7 @@ Although outside the scope of the core Boxtin project, it's possible to design a
 
 Boxtin doesn't implement a plugin framework, but here are some guidelines for designing a framework with uses Boxtin for security.
 
-### Prerequisites
+### Recommendations 
 
 To prevent the security system from being bypassed, a few Java command-line options should be specified for extra safety.
 
