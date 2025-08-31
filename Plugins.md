@@ -80,6 +80,8 @@ With a capabilities based design, access is fully denied to classes like `FileIn
 
 Boxtin cannot prevent plugins from consuming too much memory or CPU load, but a host environment should consider having a means to monitor and disable misbehaving plugins. The simplest approach is to use the [Flight Recorder](https://docs.oracle.com/en/java/javase/24/docs/api/jdk.jfr/module-summary.html) API for periodically sampling memory allocations and CPU load. The recorded events provide access to stack traces, which in turn provide access to the offending class loaders. If each plugin is associated with a unique `ClassLoader`, then the offending plugin can be identified by it.
 
+Note: If the `-XX:+DisableAttachMechanism` option is specified, it might need to be removed in order to enable the Flight Recorder.
+
 The default `java.base` rules allow plugins to define their own `ClassLoaders`, and so a host environment which is monitoring for misbehaving plugins should consider denying this feature. The plugin context might provide a capability for creating class loaders, which can ensure that they're properly registered and follow the parent delegation model.
 
 
