@@ -40,7 +40,7 @@ To prevent the security system from being bypassed, a few Java command-line opti
   java --class-path= -XX:+DisableAttachMechanism --illegal-native-access=deny --finalization=disabled 
 ```
 
-Classes loaded from the class path aren't associated with named modules, and so they cannot have any associated target rules defined. Modules which have potentially restricted operations must be loaded from the module path. To ensure that no modules are loaded incorrectly, specify an empty class path as shown above.
+Classes loaded from the class path aren't associated with named modules, and so they cannot have any associated target rules defined. Modules which have potentially restrictable operations must be loaded from the module path. To ensure that no modules are loaded incorrectly, specify an empty class path as shown above.
 
 The Java Attach API supports dynamic loading of agents, which creates a potential security risk because classes can be redefined to remove the Boxtin security checks. Although access to the [`jdk.attach`](https://docs.oracle.com/en/java/javase/24/docs/api/jdk.attach/module-summary.html) module should be denied by Boxtin, explicitly denying it with `-XX:+DisableAttachMechanism` is still recommended. See also [JEP 451](https://openjdk.org/jeps/451).
 
