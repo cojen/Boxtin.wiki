@@ -84,6 +84,7 @@ Boxtin cannot prevent plugins from consuming too much memory or CPU load, but a 
 
 The default `java.base` rules allow plugins to define their own `ClassLoaders`, and so a host environment which is monitoring for misbehaving plugins should consider denying this feature. The plugin context might provide a capability for creating class loaders, which can ensure that they're properly registered and follow the parent delegation model.
 
+### Standard I/O streams
 
-
+Boxtin doesn't support deny access to fields, and so plugins can access the  `System.out`, `err`, and `in` fields. The host environment replace these streams by calling the `System.setOut`, `setErr`, and `setIn` methods. The implementations can simply deny access for all, or they can obtain the current caller for supporting redirection. Note that the [`getCallerClass`](https://download.java.net/java/early_access/jdk25/docs/api/java.base/java/lang/StackWalker.html#getCallerClass()) method drops hidden classes, and so it shouldn't be used.
 
