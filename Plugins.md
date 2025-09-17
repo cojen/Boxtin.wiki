@@ -46,7 +46,7 @@ The Java Attach API supports dynamic loading of agents, which creates a potentia
 
 Boxtin rules should prevent loading native code or calling restricted [FFM](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/foreign/package-summary.html) methods, but the `--illegal-native-access=deny` option ensures that access is denied by default. Access might be disabled by default in a future version of Java. See also [JEP 472](https://openjdk.org/jeps/472).
 
-Finalization deprecated for removal, but it's still enabled by default. The `--finalization=disabled` should be specified to prevent security vulnerabilities caused by subclassing. See the "Security vulnerabilities" section of [JEP 421](https://openjdk.org/jeps/421).
+Finalization is deprecated for removal, but it's still enabled by default. The `--finalization=disabled` option should be specified to prevent security vulnerabilities caused by subclassing. See the "Security vulnerabilities" section of [JEP 421](https://openjdk.org/jeps/421).
 
 A future version of Java should support [integrity by default](https://openjdk.org/jeps/8305968), at which point the recommended options (other than class path) won't need to be explicitly specified.
 
