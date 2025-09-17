@@ -86,5 +86,40 @@ The default `java.base` rules allow plugins to define their own `ClassLoaders`, 
 
 ### Standard I/O streams
 
-Boxtin doesn't support denying access to fields, and so plugins can access the  `System.out`, `err`, and `in` fields. The host environment should replace these streams by calling the `System.setOut`, `setErr`, and `setIn` methods. The implementations can simply deny access for all, or they can obtain the current caller for supporting redirection. Note that the [`getCallerClass`](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/StackWalker.html#getCallerClass()) method drops hidden classes, and so it shouldn't be used.
+Boxtin doesn't support denying access to fields, and so plugins can access the  `System.out`, `err`, and `in` fields. The host environment should replace these streams by calling the `System.setOut`, `setErr`, and `setIn` methods. The implementations can simply deny access for all, or they can obtain the current caller for supporting redirection. Note that the [`getCallerClass`](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/StackWalker.html#getCallerClass()) method drops hidden classes, and so it shouldn't be used. Here's an alternative approach:
+
+```java
+import java.util.EnumSet;
+
+public final class FindCaller {
+    private static final StackWalker WALKER;
+    
+    static {
+        WALKER = StackWalker.getInstance
+            (EnumSet.of(StackWalker.Option.DROP_METHOD_INFO,
+                        StackWalker.Option.RETAIN_CLASS_REFERENCE,
+                        StackWalker.Option.SHOW_HIDDEN_FRAMES));
+    }
+
+    /**
+     * Gets the {@code Class} object of the caller who invoked the method that invoked {@code
+     * getCallerClass}. Unlike {@link StackWalker#getCallerClass}, this method doesn't skip
+     * hidden frames.
+     *
+     * <p>All stack frames in the base module are skipped, because {@code MethodHandles} are
+     * defined in the base module and can be used to hide the caller activity. In particular,
+     * {@code MethodHandles.Lookup.findConstructor} allows an object to be constructed without
+     * the true caller from being exposed.
+     *
+     * @return null if unknown (a permission check should fail)
+     */
+    public static Class<?> getCallerClass() {
+        return WALKER
+            .walk(s -> s.map(StackWalker.StackFrame::getDeclaringClass)
+                  .filter(c -> !"java.base".equals(c.getModule().getName()))
+                  .skip(2).findFirst())
+            .orElse(null);
+    }
+}
+```
 
