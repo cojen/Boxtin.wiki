@@ -86,5 +86,5 @@ The default `java.base` rules allow plugins to define their own `ClassLoaders`, 
 
 ### Standard I/O streams
 
-Boxtin doesn't support denying access to fields, and so plugins can access the  `System.out`, `err`, and `in` fields. The host environment should replace these streams by calling the `System.setOut`, `setErr`, and `setIn` methods. The implementations can simply deny access for all, or they can obtain the current caller for supporting redirection. Note that the [`getCallerClass`](https://download.java.net/java/early_access/jdk25/docs/api/java.base/java/lang/StackWalker.html#getCallerClass()) method drops hidden classes, and so it shouldn't be used.
+Boxtin doesn't support denying access to fields, and so plugins can access the  `System.out`, `err`, and `in` fields. The host environment should replace these streams by calling the `System.setOut`, `setErr`, and `setIn` methods. The implementations can simply deny access for all, or they can obtain the current caller for supporting redirection. Note that the [`getCallerClass`](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/StackWalker.html#getCallerClass()) method drops hidden classes, and so it shouldn't be used.
 
