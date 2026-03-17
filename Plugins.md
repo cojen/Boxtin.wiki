@@ -42,9 +42,9 @@ To prevent the security system from being bypassed, a few Java command-line opti
 
 Classes loaded from the class path aren't associated with named modules, and so they cannot have any associated target rules defined. Modules which have potentially restrictable operations must be loaded from the module path. To ensure that no modules are loaded incorrectly, specify an empty class path as shown above.
 
-The Java Attach API supports dynamic loading of agents, which creates a potential security risk because classes can be redefined to remove the Boxtin security checks. Although access to the [`jdk.attach`](https://docs.oracle.com/en/java/javase/24/docs/api/jdk.attach/module-summary.html) module should be denied by Boxtin, explicitly denying it with `-XX:+DisableAttachMechanism` is still recommended. See also [JEP 451](https://openjdk.org/jeps/451).
+The Java Attach API supports dynamic loading of agents, which creates a potential security risk because classes can be redefined to remove the Boxtin security checks. Although access to the [`jdk.attach`](https://docs.oracle.com/en/java/javase/26/docs/api/jdk.attach/module-summary.html) module should be denied by Boxtin, explicitly denying it with `-XX:+DisableAttachMechanism` is still recommended. See also [JEP 451](https://openjdk.org/jeps/451).
 
-Boxtin rules should prevent loading native code or calling restricted [FFM](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/foreign/package-summary.html) methods, but the `--illegal-native-access=deny` option ensures that access is denied by default. Access might be disabled by default in a future version of Java. See also [JEP 472](https://openjdk.org/jeps/472).
+Boxtin rules should prevent loading native code or calling restricted [FFM](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/foreign/package-summary.html) methods, but the `--illegal-native-access=deny` option ensures that access is denied by default. Access might be disabled by default in a future version of Java. See also [JEP 472](https://openjdk.org/jeps/472).
 
 Finalization is deprecated for removal, but it's still enabled by default. The `--finalization=disabled` option should be specified to prevent security vulnerabilities caused by subclassing. See the "Security vulnerabilities" section of [JEP 421](https://openjdk.org/jeps/421).
 
@@ -78,7 +78,7 @@ With a capabilities based design, access is fully denied to classes like `FileIn
 
 ### Monitoring
 
-Boxtin cannot prevent plugins from consuming too much memory or CPU load, but a host environment should consider having a means to monitor and disable misbehaving plugins. The simplest approach is to use the [Flight Recorder](https://docs.oracle.com/en/java/javase/24/docs/api/jdk.jfr/module-summary.html) API for periodically sampling memory allocations and CPU load. The recorded events provide access to stack traces, which in turn provide access to the offending class loaders. If each plugin is associated with a unique `ClassLoader`, then the offending plugin can be identified by it.
+Boxtin cannot prevent plugins from consuming too much memory or CPU load, but a host environment should consider having a means to monitor and disable misbehaving plugins. The simplest approach is to use the [Flight Recorder](https://docs.oracle.com/en/java/javase/26/docs/api/jdk.jfr/module-summary.html) API for periodically sampling memory allocations and CPU load. The recorded events provide access to stack traces, which in turn provide access to the offending class loaders. If each plugin is associated with a unique `ClassLoader`, then the offending plugin can be identified by it.
 
 > Note: If the `-XX:+DisableAttachMechanism` option is specified, it might need to be removed in order to enable the Flight Recorder.
 
@@ -86,7 +86,7 @@ The default `java.base` rules allow plugins to define their own `ClassLoaders`, 
 
 ### Standard I/O streams
 
-Boxtin doesn't support denying access to fields, and so plugins can access the  `System.out`, `err`, and `in` fields. The host environment should replace these streams by calling the `System.setOut`, `setErr`, and `setIn` methods. The implementations can simply deny access for all, or they can obtain the current caller for supporting redirection. Note that the [`getCallerClass`](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/StackWalker.html#getCallerClass()) method drops hidden classes, and so it shouldn't be used. Here's an alternative approach:
+Boxtin doesn't support denying access to fields, and so plugins can access the  `System.out`, `err`, and `in` fields. The host environment should replace these streams by calling the `System.setOut`, `setErr`, and `setIn` methods. The implementations can simply deny access for all, or they can obtain the current caller for supporting redirection. Note that the [`getCallerClass`](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/StackWalker.html#getCallerClass()) method drops hidden classes, and so it shouldn't be used. Here's an alternative approach:
 
 ```java
 import java.util.EnumSet;
