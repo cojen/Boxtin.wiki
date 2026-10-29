@@ -50,6 +50,8 @@ Finalization is deprecated for removal, but it's still enabled by default. The `
 
 A future version of Java should support [integrity by default](https://openjdk.org/jeps/8305968), at which point the recommended options (other than class path) won't need to be explicitly specified.
 
+When an `OutOfMemoryError` is thrown, internal data structures can become corrupt, which can lead to security checks being disabled. To be on the safe side, always exit the JVM using `-XX:+ExitOnOutOfMemoryError` instead of allowing the application to continue running in a non-deterministic state.
+
 ### Isolation
 
 Plugins must be loaded from a `ClassLoader` which is distinct from all others. This is necessary for identifying which classes require Boxtin rules to be applied. Each `ClassLoader` has it's own associated unnamed module, and rules are selected by module. Ideally, each plugin should have it's own `ClassLoader` which isn't shared by the other plugins. This extra degree of isolation makes it possible for each plugin to have distinct rules, and it helps with monitoring.
