@@ -10,7 +10,7 @@ The original Java security manager didn't rely on a capabilities based design, b
 
 Any third-party library linked to an application can be considered a plugin. For example, if a library provides additional collections classes, there's no reason for it to be opening sockets or loading native code. The [`java.base`](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/RulesApplier.html#java_base()) rules are sufficient for limiting the actions of most utility libraries.
 
-Although preferred, it's not strictly necessary that libraries be associated with modules. Any libraries loaded from the class path will have an unnamed module, and the controller should select a safe default set of rules for unnamed modules. If the library is trusted an needs to open sockets, then it needs to be associated with a module in order for the controller to identify it.
+Although preferred, it's not strictly necessary that libraries be associated with modules. Any libraries loaded from the class path will have an unnamed module, and the controller should select a safe default set of rules for unnamed modules. If the library is trusted and needs to open sockets, then it needs to be associated with a module in order for the controller to identify it.
 
 ### Build systems
 
