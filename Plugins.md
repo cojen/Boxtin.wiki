@@ -58,6 +58,8 @@ Plugins must be loaded from a `ClassLoader` which is distinct from all others. T
 
 Although the host environment [controller](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/Controller.html) can be loaded on the command line, doing so offers less control over how plugins are registered. Instead, Boxtin should be loaded with just `-javaagent:Boxtin.jar`, and the host environment should [activate](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/SecurityAgent.html#activate(org.cojen.boxtin.Controller)) it shortly after it launches. With a direct reference to the `Controller`, the host environment can map the unnamed modules used by each plugin to its associated rules.
 
+It's critical that the `activate` method is called before any plugins are loaded. Plugins which are loaded beforehand won't have security transformations applied to them, and thus they'll have unrestricted access. These plugins won't be transformed even after `activate` is called, and so they'll permanently have unrestricted access. Although retransforming the plugin classes after controller activation is doable, it would be pointless from a security standpoint, because the plugins could have already caused harm.
+
 ### Base rules
 
 For simplicity, the plugin rules should start with a common set of base rules, and additional rules can be allowed or denied as needed. The [java.base](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/RulesApplier.html#java_base()) rules are intended to serve as a good initial set. It allows all the safe features of the `java.base` module, and nothing else.
