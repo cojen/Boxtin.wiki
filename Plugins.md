@@ -64,7 +64,7 @@ It's critical that the `activate` method is called before any plugins are loaded
 
 For simplicity, the plugin rules should start with a common set of base rules, and additional rules can be allowed or denied as needed. The [java.base](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/RulesApplier.html#java_base()) rules are intended to serve as a good initial set. It allows all the safe features of the `java.base` module, and nothing else.
 
-Additional modules, like `java.desktop` aren't allowed, and so plugins won't be able to create or interact with Swing applications. Future versions of Boxtin might support predefined appliers for allowing access to additional modules, but in the meantime, they must be defined explicitly for the host environment. Care must be taken when deciding which features should be allowed. The `java.beans` package is especially dangerous, because it provides reflection features and arbitrary [statement execution](https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/java/beans/Statement.html).
+Additional modules, like `java.desktop` aren't allowed, and so plugins won't be able to create or interact with Swing applications. Future versions of Boxtin might support predefined appliers for allowing access to additional modules, but in the meantime, they must be defined explicitly for the host environment. Care must be taken when deciding which features should be allowed. The `java.beans` package is especially dangerous, because it provides reflection features and arbitrary [statement execution](https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/java/beans/Statement.html). Many of the classes in this package provide this capability, directly or indirectly.
 
 ### Dynamic rules
 
