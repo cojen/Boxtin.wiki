@@ -54,7 +54,7 @@ When an `OutOfMemoryError` is thrown, internal data structures can become corrup
 
 ### Isolation
 
-Plugins must be loaded from a `ClassLoader` which is distinct from all others. This is necessary for identifying which classes require Boxtin rules to be applied. Each `ClassLoader` has it's own associated unnamed module, and rules are selected by module. Ideally, each plugin should have its own `ClassLoader` which isn't shared by the other plugins. This extra degree of isolation makes it possible for each plugin to have distinct rules, and it helps with monitoring.
+Plugins must be loaded from a `ClassLoader` which is distinct from all others. This is necessary for identifying which classes require Boxtin rules to be applied. Each `ClassLoader` has its own associated unnamed module, and rules are selected by module. Ideally, each plugin should have its own `ClassLoader` which isn't shared by the other plugins. This extra degree of isolation makes it possible for each plugin to have distinct rules, and it helps with monitoring.
 
 Although the host environment [controller](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/Controller.html) can be loaded on the command line, doing so offers less control over how plugins are registered. Instead, Boxtin should be loaded with just `-javaagent:Boxtin.jar`, and the host environment should [activate](https://cojen.github.io/Boxtin/javadoc/org.cojen.boxtin/org/cojen/boxtin/SecurityAgent.html#activate(org.cojen.boxtin.Controller)) it shortly after it launches. With a direct reference to the `Controller`, the host environment can map the unnamed modules used by each plugin to its associated rules.
 
