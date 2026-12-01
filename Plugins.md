@@ -127,3 +127,8 @@ public final class FindCaller {
 }
 ```
 
+### Thread pools
+
+As explained in the [README](https://github.com/cojen/Boxtin#thread-double-starting), thread pools must ensure that the plugin cannot call the `run` method of the worker threads, as this can lead to unpredictable behavior. Boxtin patches the standard thread pool classes to prevent double starts, but custom thread pool classes must prevent this explicitly.
+
+
